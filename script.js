@@ -119,7 +119,80 @@ console.log(c_2_q_12);
 let c_2_q_12_2 = String(c_2_q_12).replace(`.`,``)
 console.log(c_2_q_12_2);
 
+let c_2_q_13;
+let isvalid;
+do{
+  c_2_q_13 = prompt(`Enter username`)
+  isvalid = true ;
 
+  for(let i = 0; i <= c_2_q_13.length; i++){
+    let code = c_2_q_13.charCodeAt(i)
 
+    if( code === 33 || code === 44 || code === 46 || code === 64){
+      isvalid = false;
+      alert(`Please enter a valid username`);
+      break;
+    }
+  }
+} while (!isvalid);
+alert("Valid Username: " + c_2_q_13);
 
+let c_2_q_15;
+do {
+  c_2_q_15 = prompt(`Create password`);
+  isvalid = true;
+  if (c_2_q_15.length < 6) {
+    alert("Password must be at least 6 characters long");
+    isvalid = false;
+    continue;
+  }
+  let first_code = c_2_q_15.charCodeAt(0);
+  if (first_code >= 48 && first_code <= 57) {
+    alert("Password cannot begin with a number");
+    isvalid = false;
+    continue;
+  }
+  let has_letters = false;
+  let has_Number = false;
+  for (i = 0; i <= c_2_q_15.length; i++) {
+    let code = c_2_q_15.charCodeAt(i);
 
+    if ((code >= 65 && code <= 90) || (code >= 97 && code <= 122)) {
+      has_letters = true;
+    }
+    if (code >= 48 && code <= 57) {
+      has_Number = true;
+    }
+  }
+  if (!has_Number || !has_letters) {
+    alert("Password must contain alphabets and numbers");
+    isvalid = false;
+  }
+} while (!isvalid);
+alert("Valid Password: " + c_2_q_15);
+
+let c_2_q_16 = `University of Karachi`;
+console.log(c_2_q_16);
+
+console.log(c_2_q_16.split(``));
+console.log(c_2_q_16.split(``).toString());
+console.log(c_2_q_16.split(``).toString().replaceAll(`,`,` `));
+let c_2_q_17 = prompt(`Enter a word`)
+console.log( c_2_q_17.charAt(c_2_q_17.length -1));
+
+let c_2_q_18 = prompt(`enter sentance`)
+let c_2_q_19 = prompt(`Enter the word you want to know occurrence(s)`).toLowerCase()
+
+let text_lowercase = c_2_q_18.toLowerCase()
+
+let words = text_lowercase.split(` `)
+ let count = 0;
+ for(let i = 0; i < words.length ; i++){
+  if(words[i] === c_2_q_19){
+    count++;
+  }
+ }
+ console.log(`text: ` + c_2_q_18);
+ console.log(`There are ${count} occurrence(s) of word ${c_2_q_19}`);
+ 
+ 
